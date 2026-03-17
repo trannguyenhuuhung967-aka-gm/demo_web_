@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMARTHOME | Gray Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar glass-sidebar">
+            <div class="logo">SMART<span>HOME</span></div>
+            <nav class="menu">
+                <button class="menu-item active" onclick="openTab('home', this)"><i class="fa-solid fa-house"></i> Trang Chủ</button>
+                <button class="menu-item" onclick="openTab('living-room', this)"><i class="fa-solid fa-couch"></i> Phòng Khách</button>
+                <button class="menu-item" onclick="openTab('kitchen', this)"><i class="fa-solid fa-utensils"></i> Phòng Bếp</button>
+                <button class="menu-item" onclick="openTab('bedroom', this)"><i class="fa-solid fa-bed"></i> Phòng Ngủ</button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header glass-header">
+                <div>
+                    <h1 id="page-title">Chào mừng Hưng trở về!</h1>
+                    <p id="live-date">Đang cập nhật...</p>
+                </div>
+                <div class="live-clock" id="live-clock">00:00:00</div>
+            </header>
+
+            <!-- Trang chủ -->
+            <section id="home" class="tab-pane active">
+                <!-- Hàng trên: logo trái + thông tin sinh viên phải -->
+                <div class="home-top-row">
+                    <div class="home-logo">
+                        <img src="Banner web Viet copy.jpg" alt="Logo trường">
+                    </div>
+                    <div class="student-info">
+                        <span class="student-name">TRẦN NGUYỄN HỮU HƯNG - 23119069</span>
+                    </div>
+                </div>
+
+                <div class="quick-stats">
+                    <div class="stat-card gray-blue">
+                        <i class="fa-solid fa-temperature-half"></i>
+                        <div><span>Nhiệt độ</span><h3>28°C</h3></div>
+                    </div>
+                    <div class="stat-card gray-green">
+                        <i class="fa-solid fa-droplet"></i>
+                        <div><span>Độ ẩm</span><h3>65%</h3></div>
+                    </div>
+                    <div class="stat-card gray-orange">
+                        <i class="fa-solid fa-bolt"></i>
+                        <div><span>Tiêu thụ</span><h3>4.2 kWh</h3></div>
+                    </div>
+                </div>
+                <div class="main-grid-home">
+                    <div class="card glass-card wifi-widget">
+                        <div class="wifi-info">
+                            <img id="wifi-img" src="wifi.png" class="icon-large" alt="Wifi">
+                            <div><h3>Internet Pro</h3><p id="wifi-status-text">Đang hoạt động cực tốt</p></div>
+                        </div>
+                        <label class="switch-custom">
+                            <input type="checkbox" checked onchange="toggleWifiImage(this)">
+                            <span class="slider-round"></span>
+                        </label>
+                    </div>
+                    <div class="card glass-card chart-modern">
+                        <div class="card-header-flex">
+                            <h3>Chất lượng không khí</h3>
+                            <span class="badge">LIVE</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="envChart"></canvas>
+                            <div class="aqi-display">AQI <span id="aqi-value">42</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lịch tháng 3/2026 -->
+                <div class="card glass-card calendar-card">
+                    <div class="card-header-flex">
+                        <h3>📅 Lịch tháng 3/2026</h3>
+                        <span class="badge">31 ngày</span>
+                    </div>
+                    <div class="calendar-grid">
+                        <div class="calendar-weekday">CN</div>
+                        <div class="calendar-weekday">T2</div>
+                        <div class="calendar-weekday">T3</div>
+                        <div class="calendar-weekday">T4</div>
+                        <div class="calendar-weekday">T5</div>
+                        <div class="calendar-weekday">T6</div>
+                        <div class="calendar-weekday">T7</div>
+                        <!-- Dòng 1 -->
+                        <div class="calendar-day">1</div><div class="calendar-day">2</div><div class="calendar-day">3</div><div class="calendar-day">4</div><div class="calendar-day">5</div><div class="calendar-day">6</div><div class="calendar-day">7</div>
+                        <!-- Dòng 2 -->
+                        <div class="calendar-day">8</div><div class="calendar-day">9</div><div class="calendar-day">10</div><div class="calendar-day">11</div><div class="calendar-day">12</div><div class="calendar-day">13</div><div class="calendar-day">14</div>
+                        <!-- Dòng 3 -->
+                        <div class="calendar-day">15</div><div class="calendar-day">16</div><div class="calendar-day today">17</div><div class="calendar-day">18</div><div class="calendar-day">19</div><div class="calendar-day">20</div><div class="calendar-day">21</div>
+                        <!-- Dòng 4 -->
+                        <div class="calendar-day">22</div><div class="calendar-day">23</div><div class="calendar-day">24</div><div class="calendar-day">25</div><div class="calendar-day">26</div><div class="calendar-day">27</div><div class="calendar-day">28</div>
+                        <!-- Dòng 5 -->
+                        <div class="calendar-day">29</div><div class="calendar-day">30</div><div class="calendar-day">31</div>
+                        <div class="calendar-day"></div><div class="calendar-day"></div><div class="calendar-day"></div><div class="calendar-day"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Phòng khách -->
+            <section id="living-room" class="tab-pane">
+                <!-- Header card duy nhất -->
+                <div class="room-header-card living-room-header">
+                    <div class="room-header-content">
+                        <h2>Phòng Khách</h2>
+                        <p id="living-date">Thứ Ba, 17 tháng 3, 2026</p>
+                    </div>
+                    <div class="room-header-time">14:04:48</div>
+                </div>
+
+                <!-- Thống kê nhanh -->
+                <div class="room-quick-stats">
+                    <span><i class="fa-solid fa-wind"></i> Khí hậu: Tốt</span>
+                    <span><i class="fa-solid fa-lightbulb"></i> Đang bật: <b id="active-devices-count">1</b></span>
+                </div>
+
+                <!-- Thiết bị -->
+                <div class="device-grid-living">
+                    <div class="card glass-card device-card-large light-control-box" id="light-card">
+                        <div class="device-info">
+                            <div class="icon-wrapper" id="light-icon-wrapper">
+                                <img id="light-img" src="idea-bulb(2).png" class="icon-extra-large">
+                            </div>
+                            <div class="text-group">
+                                <h3>Đèn Chùm</h3>
+                                <p id="light-status-label">Trạng thái: Đang bật</p>
+                            </div>
+                            <label class="switch-custom">
+                                <input id="light-switch" type="checkbox" checked onchange="updateLightStatus(this)">
+                                <span class="slider-round"></span>
+                            </label>
+                        </div>
+                        <div class="control-area">
+                            <div class="range-info"><span>Độ sáng</span><span id="light-val">50</span>%</div>
+                            <input type="range" class="modern-range" min="0" max="100" value="50" oninput="updateLightControl(this)">
+                        </div>
+                    </div>
+                    
+                    <div class="card glass-card device-card-large ac-control-box" id="ac-card">
+                        <div class="device-info">
+                            <div class="icon-wrapper" id="ac-icon-wrapper">
+                                <img id="ac-img" src="air-conditioner.png" class="icon-extra-large">
+                            </div>
+                            <div class="text-group">
+                                <h3>Điều Hòa</h3>
+                                <p id="ac-status-label">Chế độ: Chờ</p>
+                            </div>
+                            <label class="switch-custom">
+                                <input type="checkbox" id="ac-switch" onchange="toggleACImage(this)">
+                                <span class="slider-round"></span>
+                            </label>
+                        </div>
+                        <div class="control-area">
+                            <div class="temp-selector">
+                                <button class="temp-btn" onclick="changeAC(-1)"><i class="fa-solid fa-minus"></i></button>
+                                <div class="temp-display"><span id="ac-temp">24</span><sup>°C</sup></div>
+                                <button class="temp-btn" onclick="changeAC(1)"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Biểu đồ nhiệt độ & độ ẩm -->
+                <div class="card glass-card livingroom-chart">
+                    <div class="card-header-flex">
+                        <h3>🌡️ Nhiệt độ & Độ ẩm</h3>
+                        <span class="badge">THEO GIỜ</span>
+                    </div>
+                    <div class="chart-wrapper-large">
+                        <canvas id="livingRoomChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Phòng bếp -->
+            <section id="kitchen" class="tab-pane">
+                <!-- Header card duy nhất -->
+                <div class="room-header-card kitchen-header">
+                    <div class="room-header-content">
+                        <h2>Phòng Bếp</h2>
+                        <p id="kitchen-date">Thứ Ba, 17 tháng 3, 2026</p>
+                    </div>
+                    <div class="room-header-time">14:04:59</div>
+                </div>
+
+                <!-- Grid 3 cột -->
+                <div class="kitchen-grid-3">
+                    <div class="card glass-card kitchen-device">
+                        <img src="istockphoto-1158199313-612x612.jpg" class="icon-small" alt="Máy pha cafe">
+                        <h4>Máy Pha Cafe</h4>
+                        <p class="device-label">Menu đồ uống:</p>
+                        <select class="modern-select small" id="cafe-select" onchange="brewCoffee(this)">
+                            <option value="" disabled selected>-- Chọn món --</option>
+                            <option value="Latte" data-calorie="150" data-protein="8" data-carbs="12" data-fat="7">☕ Latte</option>
+                            <option value="Whey Protein" data-calorie="120" data-protein="24" data-carbs="3" data-fat="1">🥤 Whey</option>
+                            <option value="Sữa nóng" data-calorie="80" data-protein="6" data-carbs="10" data-fat="2">🥛 Sữa nóng</option>
+                        </select>
+                    </div>
+
+                    <div class="card glass-card kitchen-device" id="microwave-card">
+                        <img id="microwave-img" src="microwave-oven.png" class="icon-small" alt="Lò vi sóng">
+                        <h4>Lò Vi Sóng</h4>
+                        <p class="device-label" id="microwave-label">Trạng thái: Đã tắt</p>
+                        <label class="switch-custom small">
+                            <input type="checkbox" onchange="toggleMicrowave(this)">
+                            <span class="slider-round"></span>
+                        </label>
+                    </div>
+
+                    <div class="card glass-card kitchen-log">
+                        <h4><i class="fa-solid fa-clock"></i> Nhật ký</h4>
+                        <div class="mini-log-content" id="mini-log-content">
+                            <div>[10:34:58] Đèn ngủ TẮT</div>
+                            <div>[10:34:57] Đèn ngủ BẬT</div>
+                            <div>[10:34:56] Tivi TẮT</div>
+                            <div>[10:34:55] Tivi BẬT</div>
+                            <div>[10:34:54] Điều hòa TẮT</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hàng ngang: dinh dưỡng + cảm biến -->
+                <div class="kitchen-row">
+                    <div class="nutrition-stats glass-card compact">
+                        <div class="nutrition-left">
+                            <h4>⚡ Năng lượng</h4>
+                            <div class="calorie-display">
+                                <span id="total-calories">0</span> <small>kcal</small>
+                            </div>
+                            <p class="nutrition-note">Tích lũy</p>
+                        </div>
+                        <div class="nutrition-right">
+                            <h4>🍏 Dinh dưỡng</h4>
+                            <div class="mini-chart-container">
+                                <canvas id="nutritionChart"></canvas>
+                            </div>
+                            <div class="macro-labels">
+                                <span><span style="background:#ff6384;"></span> Pro</span>
+                                <span><span style="background:#36a2eb;"></span> Carbs</span>
+                                <span><span style="background:#ffce56;"></span> Fat</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sensor-card glass-card compact">
+                        <div class="sensor-header">
+                            <h4>🔥 An toàn</h4>
+                            <span class="sensor-status" id="sensor-status">Bình thường</span>
+                        </div>
+                        <div class="sensor-item">
+                            <div class="sensor-info">
+                                <i class="fa-solid fa-fire"></i>
+                                <span>Gas</span>
+                            </div>
+                            <div class="sensor-value" id="gas-value">12%</div>
+                            <div class="sensor-bar">
+                                <div class="bar-bg"><div class="bar-fill" id="gas-bar" style="width:12%"></div></div>
+                            </div>
+                        </div>
+                        <div class="sensor-item">
+                            <div class="sensor-info">
+                                <i class="fa-solid fa-smog"></i>
+                                <span>Khói</span>
+                            </div>
+                            <div class="sensor-value" id="smoke-value">5%</div>
+                            <div class="sensor-bar">
+                                <div class="bar-bg"><div class="bar-fill" id="smoke-bar" style="width:5%"></div></div>
+                            </div>
+                        </div>
+                        <p class="sensor-update">Cập nhật: <span id="sensor-time">11:43:12</span></p>
+                    </div>
+                </div>
+
+                <!-- Biểu đồ tiêu thụ điện -->
+                <div class="card glass-card kitchen-power-chart">
+                    <div class="card-header-flex">
+                        <h4>⚡ Tiêu thụ điện hôm nay</h4>
+                        <span class="badge">kWh</span>
+                    </div>
+                    <div class="chart-wrapper-large">
+                        <canvas id="kitchenPowerChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Phòng ngủ -->
+            <section id="bedroom" class="tab-pane">
+                <!-- Header card duy nhất -->
+                <div class="room-header-card bedroom-header">
+                    <div class="room-header-content">
+                        <h2>Phòng Ngủ</h2>
+                        <p id="bedroom-date">Thứ Ba, 17 tháng 3, 2026</p>
+                    </div>
+                    <div class="room-header-time">14:05:08</div>
+                </div>
+
+                <!-- Grid 2 cột -->
+                <div class="bedroom-grid">
+                    <!-- Cột trái -->
+                    <div class="bedroom-left">
+                        <div class="glass-card device-card compact" id="bedroom-light-card">
+                            <img id="bedroom-light-img" src="table-lamp.png" class="icon-large" alt="Đèn ngủ">
+                            <h4>Đèn Ngủ</h4>
+                            <label class="switch-custom">
+                                <input type="checkbox" checked onchange="toggleBedroomLight(this)">
+                                <span class="slider-round"></span>
+                            </label>
+                        </div>
+
+                        <div class="glass-card device-card compact" id="tv-card">
+                            <img id="tv-img" src="monitor.png" class="icon-large" alt="Tivi">
+                            <h4>Tivi Smart</h4>
+                            <label class="switch-custom">
+                                <input type="checkbox" onchange="toggleTV(this)">
+                                <span class="slider-round"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Cột phải -->
+                    <div class="bedroom-right">
+                        <div class="glass-card alarm-card">
+                            <h4><i class="fa-solid fa-bell"></i> Báo thức</h4>
+                            <div class="alarm-list">
+                                <div class="alarm-item">
+                                    <span class="alarm-time">05:00</span>
+                                    <span class="alarm-label">Sáng sớm</span>
+                                    <label class="switch-custom small">
+                                        <input type="checkbox" class="alarm-check">
+                                        <span class="slider-round"></span>
+                                    </label>
+                                </div>
+                                <div class="alarm-item">
+                                    <span class="alarm-time">05:30</span>
+                                    <span class="alarm-label">Tập thể dục</span>
+                                    <label class="switch-custom small">
+                                        <input type="checkbox" class="alarm-check">
+                                        <span class="slider-round"></span>
+                                    </label>
+                                </div>
+                                <div class="alarm-item">
+                                    <span class="alarm-time">06:00</span>
+                                    <span class="alarm-label">Thức dậy</span>
+                                    <label class="switch-custom small">
+                                        <input type="checkbox" class="alarm-check" checked>
+                                        <span class="slider-round"></span>
+                                    </label>
+                                </div>
+                                <div class="alarm-item">
+                                    <span class="alarm-time">06:30</span>
+                                    <span class="alarm-label">Uống nước</span>
+                                    <label class="switch-custom small">
+                                        <input type="checkbox" class="alarm-check">
+                                        <span class="slider-round"></span>
+                                    </label>
+                                </div>
+                                <div class="alarm-item">
+                                    <span class="alarm-time">07:00</span>
+                                    <span class="alarm-label">Đi làm</span>
+                                    <label class="switch-custom small">
+                                        <input type="checkbox" class="alarm-check">
+                                        <span class="slider-round"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="add-alarm">
+                                <button class="alarm-set" onclick="addAlarm()">+ Thêm báo thức</button>
+                            </div>
+                        </div>
+
+                        <div class="glass-card mode-card">
+                            <h4><i class="fa-solid fa-moon"></i> Chế độ</h4>
+                            <div class="mode-buttons">
+                                <button class="mode-btn" onclick="setBedroomMode('read')">
+                                    <i class="fa-solid fa-book"></i> Đọc sách
+                                </button>
+                                <button class="mode-btn" onclick="setBedroomMode('sleep')">
+                                    <i class="fa-solid fa-bed"></i> Ngủ
+                                </button>
+                                <button class="mode-btn" onclick="setBedroomMode('relax')">
+                                    <i class="fa-solid fa-couch"></i> Relax
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nhật ký hoạt động chung -->
+                <footer class="log-section card glass-card">
+                    <h3>Nhật ký hoạt động</h3>
+                    <div id="log-content" class="log-content"></div>
+                </footer>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

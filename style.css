@@ -1,0 +1,1242 @@
+:root {
+    --primary: #6c757d;
+    --primary-light: #adb5bd;
+    --bg-dark: #343a40;
+    --bg-light: #f8f9fa;
+    --glass-bg: rgba(255, 255, 255, 0.2);
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+    --text-dark: #212529;
+    --text-light: #f1f2f6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', 'Roboto', Arial, Tahoma, sans-serif;
+}
+
+body {
+    background: #e9ecef;
+    overflow: hidden;
+    height: 100vh;
+    color: var(--text-dark);
+}
+
+.app-container {
+    display: flex;
+    height: 100%;
+    padding: 15px;
+    gap: 15px;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    padding: 30px 20px;
+    border-radius: 30px;
+}
+
+.glass-sidebar {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow);
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    color: #495057;
+    margin-bottom: 40px;
+}
+
+.logo span {
+    font-weight: 300;
+    color: var(--primary);
+}
+
+.menu-item {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 10px;
+    border: none;
+    background: transparent;
+    color: #495057;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 15px;
+    transition: all 0.3s;
+}
+
+.menu-item:hover {
+    background: rgba(108, 117, 125, 0.1);
+    color: #212529;
+    transform: translateX(5px);
+}
+
+.menu-item.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 10px 25px rgba(108, 117, 125, 0.4);
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 25px;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid var(--glass-border);
+}
+
+/* Header chính */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 20px 25px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #212529;
+}
+
+.header p {
+    color: #495057;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+.live-clock {
+    font-size: 22px;
+    font-weight: 800;
+    background: rgba(0,0,0,0.05);
+    padding: 12px 25px;
+    border-radius: 50px;
+    color: #212529;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Quick Stats (trang chủ) */
+.quick-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    padding: 25px;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: white;
+    transition: 0.4s;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+}
+
+.stat-card i {
+    font-size: 38px;
+    opacity: 0.9;
+}
+
+.stat-card h3 {
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.stat-card span {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.gray-blue {
+    background: linear-gradient(135deg, #4b6584 0%, #778ca3 100%);
+}
+
+.gray-green {
+    background: linear-gradient(135deg, #3b3b3b 0%, #747474 100%);
+}
+
+.gray-orange {
+    background: linear-gradient(135deg, #636e72 0%, #b2bec3 100%);
+}
+
+/* Card chung */
+.card {
+    border-radius: 28px;
+    padding: 25px;
+    transition: 0.4s;
+}
+
+.glass-card {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.25);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+}
+
+.glass-card:hover {
+    background: rgba(255,255,255,0.3);
+    transform: translateY(-5px);
+    box-shadow: 0 25px 40px rgba(0,0,0,0.1);
+}
+
+/* Trang chủ grid */
+.main-grid-home {
+    display: grid;
+    grid-template-columns: 1.2fr 1.8fr;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.wifi-widget {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.wifi-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.wifi-info h3 {
+    color: #212529;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.wifi-info p {
+    color: #495057;
+    font-size: 14px;
+}
+
+.icon-large {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+}
+
+/* Chart */
+.chart-modern {
+    position: relative;
+}
+
+.card-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #212529;
+    margin-bottom: 15px;
+}
+
+.badge {
+    background: var(--primary);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.chart-wrapper {
+    position: relative;
+    height: 180px;
+    width: 100%;
+}
+
+.aqi-display {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #212529;
+    font-size: 24px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.aqi-display span {
+    display: block;
+    font-size: 40px;
+    line-height: 1;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Calendar card */
+.calendar-card {
+    margin-top: 25px;
+    color: #212529;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.calendar-weekday {
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px 0;
+    background: rgba(0,0,0,0.05);
+    border-radius: 10px;
+    color: #212529;
+}
+
+.calendar-day {
+    padding: 8px 0;
+    background: rgba(255,255,255,0.3);
+    backdrop-filter: blur(5px);
+    border-radius: 10px;
+    font-size: 14px;
+    transition: 0.2s;
+    color: #212529;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.calendar-day:hover {
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    transform: scale(1.05);
+}
+
+.calendar-day.today {
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+    border: 2px solid white;
+}
+
+/* ===== ROOM HEADER CARDS (với ảnh nền) ===== */
+.room-header-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    margin-bottom: 15px;
+    border-radius: 25px;
+    color: white;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 1;
+}
+
+/* Overlay tối để chữ nổi bật */
+.room-header-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 25px;
+    z-index: -1;
+}
+
+.room-header-content h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.room-header-content p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.room-header-time {
+    font-size: 22px;
+    font-weight: 800;
+    background: rgba(0,0,0,0.2);
+    padding: 8px 20px;
+    border-radius: 40px;
+    color: white;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Ảnh nền riêng cho từng phòng */
+.living-room-header {
+    background-image: url('modern-minimalist-living-room-with-neutral-colors-interior-design-inspiration_1332472-10616.avif');
+}
+
+.kitchen-header {
+    background-image: url('phongbep.jpg');
+}
+
+.bedroom-header {
+    background-image: url('phongngu.jpg');
+}
+
+/* Quick stats dưới header card */
+.room-quick-stats {
+    display: flex;
+    gap: 20px;
+    margin: 0 0 25px 0;
+    color: #212529;
+}
+
+.room-quick-stats span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,0,0,0.05);
+    padding: 8px 16px;
+    border-radius: 40px;
+    font-size: 14px;
+    backdrop-filter: blur(5px);
+}
+
+.room-quick-stats i {
+    color: var(--primary);
+}
+
+/* Phòng khách */
+.device-grid-living {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.device-card-large {
+    padding: 25px;
+}
+
+.device-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.icon-wrapper {
+    width: 85px;
+    height: 85px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.05);
+    backdrop-filter: blur(5px);
+    transition: 0.4s;
+}
+
+.icon-extra-large {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 8px rgba(0,0,0,0.1));
+}
+
+.text-group {
+    flex: 1;
+    color: #212529;
+}
+
+.text-group h3 {
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.text-group p {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+/* Glow effects (giữ màu vàng/xanh cho thiết bị) */
+#light-card.light-on .icon-wrapper {
+    background: rgba(255, 215, 0, 0.2);
+    box-shadow: 0 0 30px #ffcc00;
+}
+
+#ac-card.ac-on .icon-wrapper {
+    background: rgba(24, 144, 255, 0.2);
+    box-shadow: 0 0 30px #1890ff;
+}
+
+/* Control area */
+.control-area {
+    background: rgba(0,0,0,0.05);
+    backdrop-filter: blur(5px);
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.range-info {
+    display: flex;
+    justify-content: space-between;
+    color: #212529;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.modern-range {
+    width: 100%;
+    height: 8px;
+    border-radius: 5px;
+    -webkit-appearance: none;
+    background: rgba(0,0,0,0.1);
+    outline: none;
+}
+
+.modern-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: white;
+    border: 3px solid var(--primary);
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 0 10px var(--primary);
+}
+
+.modern-range::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+}
+
+/* Temperature selector */
+.temp-selector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+.temp-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0,0,0,0.05);
+    backdrop-filter: blur(5px);
+    color: #212529;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.temp-btn:hover {
+    background: var(--primary);
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 0 20px var(--primary);
+}
+
+.temp-display {
+    font-size: 40px;
+    font-weight: 800;
+    color: #212529;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.temp-display sup {
+    font-size: 18px;
+    opacity: 0.8;
+}
+
+/* Switch */
+.switch-custom {
+    position: relative;
+    width: 60px;
+    height: 30px;
+    flex-shrink: 0;
+}
+
+.switch-custom input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider-round {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.2);
+    border-radius: 34px;
+    transition: 0.4s;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.slider-round:before {
+    position: absolute;
+    content: "";
+    height: 24px;
+    width: 24px;
+    left: 3px;
+    bottom: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.4s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+input:checked + .slider-round {
+    background: linear-gradient(145deg, #2c3e50, #34495e);
+}
+
+input:checked + .slider-round:before {
+    transform: translateX(30px);
+}
+
+/* Kitchen & Bedroom general */
+.device-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.device-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    text-align: center;
+    color: #212529;
+    padding: 30px 20px;
+}
+
+.device-card h3 {
+    font-size: 18px;
+}
+
+/* Gradient icons (cho các icon Font Awesome) */
+.gradient-icon {
+    background: linear-gradient(145deg, #636e72, #b2bec3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.orange-gradient { background: linear-gradient(145deg, #f6d365, #fda085); -webkit-background-clip: text; background-clip: text; }
+.red-gradient { background: linear-gradient(145deg, #ff6b6b, #ee5a24); -webkit-background-clip: text; background-clip: text; }
+.purple-gradient { background: linear-gradient(145deg, #a55eea, #8854d0); -webkit-background-clip: text; background-clip: text; }
+.blue-gradient { background: linear-gradient(145deg, #4facfe, #00f2fe); -webkit-background-clip: text; background-clip: text; }
+
+/* Microwave on effect */
+.microwave-on {
+    background: rgba(231, 76, 60, 0.2) !important;
+    box-shadow: 0 0 40px #e74c3c !important;
+}
+
+/* Modern select */
+.modern-select {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 30px;
+    border: none;
+    background: rgba(0,0,0,0.05);
+    backdrop-filter: blur(5px);
+    color: #212529;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    transition: 0.3s;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.modern-select option {
+    background: #f8f9fa;
+    color: #212529;
+}
+
+.modern-select:focus {
+    background: rgba(0,0,0,0.1);
+}
+
+/* Log section */
+.log-section {
+    margin-top: 30px;
+}
+
+.log-section h3 {
+    color: #212529;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.log-content {
+    height: 120px;
+    overflow-y: auto;
+    font-size: 13px;
+    color: #495057;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    padding-top: 15px;
+    line-height: 1.8;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0,0,0,0.2) transparent;
+}
+
+.log-content::-webkit-scrollbar {
+    width: 5px;
+}
+
+.log-content::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.2);
+    border-radius: 10px;
+}
+
+/* Nutrition stats */
+.nutrition-stats {
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 28px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.25);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    color: #212529;
+}
+
+.nutrition-left h3, .nutrition-right h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.calorie-display {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.calorie-display small {
+    font-size: 18px;
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+.nutrition-note {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.mini-chart-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 15px;
+}
+
+.macro-labels {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    font-size: 12px;
+}
+
+.macro-labels span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.macro-labels span span {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+}
+
+/* ===== PHÒNG BẾP ===== */
+.kitchen-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.kitchen-device {
+    padding: 15px !important;
+    text-align: center;
+}
+
+.kitchen-device h4 {
+    font-size: 16px;
+    margin: 8px 0 5px;
+    color: #212529;
+}
+
+.kitchen-device .device-label {
+    font-size: 12px;
+    opacity: 0.8;
+    margin-bottom: 8px;
+}
+
+.icon-small {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 5px rgba(0,0,0,0.1));
+}
+
+.switch-custom.small {
+    width: 50px;
+    height: 25px;
+}
+
+.switch-custom.small .slider-round:before {
+    height: 20px;
+    width: 20px;
+}
+
+.switch-custom.small input:checked + .slider-round:before {
+    transform: translateX(25px);
+}
+
+.modern-select.small {
+    padding: 8px;
+    font-size: 12px;
+}
+
+.kitchen-log {
+    padding: 15px !important;
+}
+
+.kitchen-log h4 {
+    color: #212529;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.kitchen-log h4 i {
+    margin-right: 8px;
+    color: var(--primary);
+}
+
+.mini-log-content {
+    height: 120px;
+    overflow-y: auto;
+    font-size: 12px;
+    color: #495057;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    padding-top: 8px;
+    line-height: 1.6;
+}
+
+.mini-log-content div {
+    padding: 3px 0;
+    border-bottom: 1px dashed rgba(0,0,0,0.1);
+}
+
+.kitchen-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 0;
+}
+
+.nutrition-stats.compact,
+.sensor-card.compact {
+    padding: 15px;
+    margin-top: 0;
+}
+
+.nutrition-stats.compact .nutrition-left h4,
+.nutrition-stats.compact .nutrition-right h4,
+.sensor-card.compact .sensor-header h4 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.nutrition-stats.compact .calorie-display {
+    font-size: 24px;
+}
+
+.nutrition-stats.compact .calorie-display small {
+    font-size: 12px;
+}
+
+.nutrition-stats.compact .nutrition-note {
+    font-size: 10px;
+}
+
+.nutrition-stats.compact .mini-chart-container {
+    width: 70px;
+    height: 70px;
+}
+
+.nutrition-stats.compact .macro-labels {
+    font-size: 9px;
+    gap: 8px;
+}
+
+.sensor-card.compact .sensor-item {
+    margin-bottom: 10px;
+}
+
+.sensor-card.compact .sensor-info {
+    font-size: 12px;
+}
+
+.sensor-card.compact .sensor-value {
+    font-size: 12px;
+}
+
+.sensor-card.compact .sensor-update {
+    font-size: 10px;
+}
+
+.sensor-card {
+    color: #212529;
+}
+
+.sensor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.sensor-status {
+    background: rgba(46, 213, 115, 0.2);
+    color: #27ae60;
+    padding: 4px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid rgba(46, 213, 115, 0.3);
+}
+
+.sensor-status.warning {
+    background: rgba(255, 71, 87, 0.2);
+    color: #c0392b;
+    border-color: rgba(255, 71, 87, 0.3);
+}
+
+.sensor-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+    font-size: 13px;
+}
+
+.sensor-info i {
+    width: 18px;
+    color: var(--primary);
+}
+
+.sensor-value {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 3px;
+    text-align: right;
+}
+
+.sensor-bar .bar-bg {
+    height: 6px;
+    background: rgba(0,0,0,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.sensor-bar .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f39c12, #e67e22);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.sensor-update {
+    margin-top: 10px;
+    font-size: 11px;
+    opacity: 0.7;
+    text-align: right;
+}
+
+/* Charts cho phòng khách và bếp */
+.livingroom-chart,
+.kitchen-power-chart {
+    margin-top: 25px;
+    color: #212529;
+}
+
+.chart-wrapper-large {
+    width: 100%;
+    height: 250px;
+    margin-top: 15px;
+}
+
+/* ===== PHÒNG NGỦ ===== */
+.bedroom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.bedroom-left, .bedroom-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.device-card.compact {
+    padding: 20px;
+    text-align: center;
+    color: #212529;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.device-card.compact h4 {
+    font-size: 16px;
+    margin: 5px 0;
+}
+
+/* Alarm card */
+.alarm-card {
+    padding: 20px;
+    color: #212529;
+}
+
+.alarm-card h4 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.alarm-card h4 i {
+    margin-right: 8px;
+    color: var(--primary);
+}
+
+.alarm-list {
+    margin: 10px 0;
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: 5px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0,0,0,0.2) transparent;
+}
+
+.alarm-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.alarm-list::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.2);
+    border-radius: 10px;
+}
+
+.alarm-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.alarm-item:last-child {
+    border-bottom: none;
+}
+
+.alarm-time {
+    font-size: 18px;
+    font-weight: 600;
+    min-width: 60px;
+    color: #212529;
+}
+
+.alarm-label {
+    flex: 1;
+    margin-left: 10px;
+    font-size: 14px;
+    opacity: 0.8;
+    color: #212529;
+}
+
+.switch-custom.small {
+    width: 46px;
+    height: 24px;
+}
+
+.switch-custom.small .slider-round:before {
+    height: 18px;
+    width: 18px;
+}
+
+.switch-custom.small input:checked + .slider-round:before {
+    transform: translateX(22px);
+}
+
+.add-alarm {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.alarm-set {
+    background: rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.1);
+    color: #212529;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+    width: 100%;
+}
+
+.alarm-set:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* Mode card */
+.mode-card {
+    padding: 20px;
+    color: #212529;
+}
+
+.mode-card h4 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.mode-card h4 i {
+    margin-right: 8px;
+    color: var(--primary);
+}
+
+.mode-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.mode-btn {
+    flex: 1;
+    background: rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.1);
+    color: #212529;
+    padding: 12px 0;
+    border-radius: 30px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.mode-btn:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.mode-btn i {
+    font-size: 14px;
+}
+
+/* ===== TRANG CHỦ - HÀNG TRÊN ===== */
+.home-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding: 10px 0;
+}
+.home-logo {
+    margin-left: 90px;  /* đẩy logo sang phải */
+}
+.home-logo img {
+    height: 100px;
+    width: auto;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.student-info {
+    background: rgba(108, 117, 125, 0.15);
+    backdrop-filter: blur(5px);
+    padding: 12px 25px;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 18px;
+    color: #212529;
+    border: 1px solid rgba(255,255,255,0.3);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.student-name {
+    letter-spacing: 0.5px;
+}
+
+/* Tab pane */
+.tab-pane {
+    display: none;
+}
+
+.tab-pane.active {
+    display: block;
+    animation: fadeSlide 0.5s ease;
+}
+
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
